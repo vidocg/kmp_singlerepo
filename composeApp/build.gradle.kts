@@ -26,6 +26,12 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
+            implementation("com.google.android.gms:play-services-auth:20.7.0")
+            implementation("androidx.credentials:credentials:1.5.0-alpha05")
+            implementation("androidx.credentials:credentials-play-services-auth:1.5.0-alpha05")
+
+            // Google ID Helper Library (специально для входа через Google)
+            implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)

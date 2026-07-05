@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.example.demo">
 
     <application
             android:allowBackup="true"
@@ -13,8 +14,13 @@
                 android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-
                 <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- data: схема, хост и путь для вашей глубокой ссылки -->
+                <data android:scheme="yourapp" android:host="auth" android:pathPrefix="/callback" />
             </intent-filter>
         </activity>
     </application>

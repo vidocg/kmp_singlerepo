@@ -16,7 +16,9 @@ import com.example.bar.ErrorSnackbar
 import com.example.demo.api.AppClient
 import com.example.handler.rememberErrorHandler
 import com.example.link.redirect
+import com.example.registration.AuthCallback
 import com.example.registration.GoogleRegistrationDialog
+import com.example.registration.getGoogleAuthHelper
 import kotlinx.coroutines.launch
 
 
@@ -76,18 +78,34 @@ fun App() {
                                 onDismiss = { showRegistrationModal = false },
                                 onGoogleSignIn = {
                                     scope.launch {
-                                        var googleLink: GoogleSignInResponse? = null;
-                                        try {
-                                             googleLink = api.getGoogleLink()
+                                        val googleAuthHelper = getGoogleAuthHelper(null);
 
-                                        } catch (e: Error) {
-                                            println("Error appears ${e.message}")
-                                            errorHandler.handleError(e)
+                                        val callback = object : AuthCallback {
+                                            override fun onAuthCodeReceived(authCode: String) {
+                                                println("Auth code: $authCode")
+                                                // Handle auth code
+                                            }
+
+                                            override fun onError(error: String) {
+                                                println("Error: $error")
+                                                // Handle error
+                                            }
                                         }
-                                        if (googleLink != null) {
-                                            redirect(googleLink.link);
-                                        }
-                                        showRegistrationModal = false
+
+                                        googleAuthHelper.startSignIn(callback)
+
+//                                        var googleLink: GoogleSignInResponse? = null;
+//                                        try {
+//                                             googleLink = api.getGoogleLink()
+//
+//                                        } catch (e: Error) {
+//                                            println("Error appears ${e.message}")
+//                                            errorHandler.handleError(e)
+//                                        }
+//                                        if (googleLink != null) {
+//                                            redirect(googleLink.link);
+//                                        }
+//                                        showRegistrationModal = false
                                     }
                                 })
                         }
